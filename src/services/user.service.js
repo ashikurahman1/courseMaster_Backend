@@ -1,4 +1,7 @@
 const User = require("../models/User");
+const Enrollment = require("../models/Enrollment");
+const QuizSubmission = require("../models/QuizSubmission");
+const AssignmentSubmission = require("../models/AssignmentSubmission");
 
 const getAllUsers = async () => {
   return User.find().select("-passwordHash").sort({ createdAt: -1 });
@@ -8,6 +11,14 @@ const deleteUser = async (userId) => {
   const user = await User.findById(userId);
   if (!user) throw new Error("User not found");
   await User.findByIdAndDelete(userId);
+
+  // Remove the user's learning records so admin lists and counts stay correct
+  await Promise.all([
+    Enrollment.deleteMany({ student: userId }),
+    QuizSubmission.deleteMany({ student: userId }),
+    AssignmentSubmission.deleteMany({ student: userId }),
+  ]);
+
   return { message: "User deleted successfully" };
 };
 

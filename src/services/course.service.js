@@ -2,6 +2,9 @@
 
 const Course = require("../models/Course");
 
+// Escape regex characters so user input is matched as plain text
+const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const getCourses = async (query) => {
   const {
     page = 1,
@@ -19,20 +22,23 @@ const getCourses = async (query) => {
   const filter = {};
 
   if (search && typeof search === "string") {
+    const searchText = escapeRegex(search.trim());
     filter.$or = [
-      { title: { $regex: search, $options: "i" } },
-      { instructorName: { $regex: search, $options: "i" } },
+      { title: { $regex: searchText, $options: "i" } },
+      { instructorName: { $regex: searchText, $options: "i" } },
     ];
   }
 
   if (category && typeof category === "string") {
-    filter.category = category;
+    filter.category = { $regex: escapeRegex(category.trim()), $options: "i" };
   }
 
   if (tags && typeof tags === "string") {
     const tagArray = tags.split(",").map(t => t.trim()).filter(t => t); // "mern,react"
     if (tagArray.length > 0) {
-      filter.tags = { $in: tagArray };
+      filter.tags = {
+        $in: tagArray.map((tag) => new RegExp(`^${escapeRegex(tag)}$`, "i")),
+      };
     }
   }
 

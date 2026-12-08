@@ -5,9 +5,14 @@ const validate = (schema) => (req, res, next) => {
     req.body = schema.parse(req.body);
     next();
   } catch (err) {
+    // Zod 4 exposes the problems as `issues` (`errors` was removed)
+    const errors = (err.issues || []).map((issue) => ({
+      field: issue.path.join("."),
+      message: issue.message,
+    }));
     return res.status(400).json({
-      message: "Validation error",
-      errors: err.errors,
+      message: errors[0]?.message || "Validation error",
+      errors,
     });
   }
 };

@@ -13,7 +13,11 @@ const assignmentSubmissionSchema = new Schema(
     // optional review fields set by an admin
     reviewer: { type: Schema.Types.ObjectId, ref: "User" },
     reviewNotes: { type: String },
-    grade: { type: Number },
+    grade: {
+      type: Number,
+      min: [0, "Grade must be between 0 and 100"],
+      max: [100, "Grade must be between 0 and 100"],
+    },
   },
   { timestamps: true }
 );
