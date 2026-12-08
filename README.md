@@ -1,8 +1,10 @@
 # CourseMaster - Backend API
 
-A RESTful API for the CourseMaster E-learning platform built with Node.js, Express, and MongoDB.
+> This is my bug-fixed copy of the [original CourseMaster project](https://github.com/Pullock4981/courseMaster_Backend), made for the Programming Hero Kaizen-7 bug fixing task. The original project belongs to its author.
 
-Video Link: https://drive.google.com/file/d/1vjMrBxr0-7xqjxMX2EBEBw30D_av1pOu/view
+- Frontend repository: https://github.com/ashikurahman1/courseMaster_frontEnd
+
+A RESTful API for the CourseMaster E-learning platform built with Node.js, Express, and MongoDB.
 
 Admin email: admin@coursemaster.com
 Pass: admin123
@@ -10,6 +12,14 @@ Pass: admin123
 ## Project Name & Description
 
 **CourseMaster Backend** provides a comprehensive RESTful API for managing an E-learning platform. It handles authentication, course management, enrollments, assignments, quizzes, and administrative operations. The backend is built with Node.js and Express.js, using MongoDB for data storage and JWT for authentication.
+
+## What I Fixed
+
+- Password check, admin registration key, invalid tokens and banned users
+- Enrollment check and lesson progress ownership
+- Quiz percentage, search, filters and analytics dates
+- Validation for grades and prices, with clear error messages
+- Related records are removed when a course or user is deleted
 
 ## Technology Stack
 
@@ -98,7 +108,7 @@ FRONTEND_URL=http://localhost:5173
 
 ## API Documentation
 
-Base URL: `http://localhost:5000/api/api`
+Base URL: `http://localhost:5000/api`
 
 ### Authentication Endpoints
 
